@@ -57,6 +57,7 @@ public class Monsterinstance {
             AP = MaxAP;
             CurrentDmg = BaseData.Dmg + 0.2f * (LVL - 1);
             CurrentXP -= XPneeded;
+            PlayLVLUp.instance.Play();
         }
     }
     public int XPToNextLVL() {

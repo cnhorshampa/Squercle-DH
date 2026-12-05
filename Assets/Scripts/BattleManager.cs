@@ -21,6 +21,9 @@ public class BattleManager : MonoBehaviour {
         PlayerTurn, EnemyTurn, PlayerAnimation, EnemyAnimation, BattleOver
     };
     private Turn turn;
+    public AudioSource BGM;
+    public AudioSource BattleMusic;
+    public AudioSource HitSFX;
     // Start is called before the first frame update
 
     private void Awake() {
@@ -40,6 +43,8 @@ public class BattleManager : MonoBehaviour {
         onBattleStart?.Invoke();
         turn = Turn.PlayerTurn;
         isBattleStarted = true;
+        BGM.Stop();
+        BattleMusic.Play();
         //StartCoroutine(Runbattle());
 
     }
@@ -154,6 +159,8 @@ public class BattleManager : MonoBehaviour {
 
                     isBattleStarted = false;
                     onBattleEnd?.Invoke(0);
+                    BGM.Play();
+                    BattleMusic.Stop();
                 }
             }
             
@@ -279,7 +286,7 @@ public class BattleManager : MonoBehaviour {
         else {
             BattleUI.instance.LogMessage($"{attacker.BaseData.name} used {Move.name} dealing {attack} dmg to themselves");
         }
-
+        HitSFX.Play();
 
         if (defender == activeEnemy()) {
             BattleUI.instance.PlayEnemyParticles();
