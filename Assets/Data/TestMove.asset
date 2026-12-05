@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 595774df4b367234ab1fd7a98d0ee606, type: 3}
   m_Name: TestMove
   m_EditorClassIdentifier: 
-  MoveName: 
+  MoveName: TestMove
   type: 0
-  dmg: 0
+  dmg: 600
   cost: 0
-  effects: 0
+  effects: 6

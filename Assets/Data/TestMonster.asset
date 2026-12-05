@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58de853a9748979489184253de842ddf, type: 3}
   m_Name: TestMonster
   m_EditorClassIdentifier: 
-  SpeciesName: 
-  HP: 0
-  Defense: 0
+  SpeciesName: Test
+  HP: 8000
+  Defense: 100
   Spd: 0
-  Dmg: 1
-  moves: []
-  image: {fileID: 0}
+  Dmg: 600
+  moves:
+  - {fileID: 11400000, guid: 91b422062c2ceda44ab4db6c61fa0c02, type: 2}
+  image: {fileID: 4644169236575243495, guid: a575b4ce5eb10174794584f79c296a2c, type: 3}
