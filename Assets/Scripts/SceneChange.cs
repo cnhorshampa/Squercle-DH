@@ -6,17 +6,17 @@ using UnityEngine.SceneManagement;
 public class SceneChange : MonoBehaviour
 {
     public void PlayGame() {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene("Scenes/SampleScene");
 
     }
     public void HowToPlay() {
-        SceneManager.LoadScene(2);
+        SceneManager.LoadScene("Scenes/Tutorial");
     }
     public void ReturnToMain() {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene("Scenes/mainMenu");
     }
     public void Credits() {
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene("Scenes/Credits");
     }
 
 }

@@ -106,7 +106,7 @@ public class BattleManager : MonoBehaviour {
                 //ExecuteMove(activeEnemy(), activePlayer(), activeEnemy().BaseData.moves[UnityEngine.Random.Range(0, activeEnemy().BaseData.moves.Count)]);
                 MoveBase move = FindEnemyMove(activeEnemy());
                 if(move != null) {
-                    if(activeEnemy().Effects.Exists(x =>x is ConfuseEffect) && UnityEngine.Random.Range(0, 1) == 0) {
+                    if(activeEnemy().Effects.Exists(x =>x is ConfuseEffect) && UnityEngine.Random.Range(0, 2) == 0) {
                         ExecuteMove(activeEnemy(), activeEnemy(), move);
                         activeEnemy().AP -= move.cost;
                     }
@@ -157,10 +157,7 @@ public class BattleManager : MonoBehaviour {
 
                     // TODO: decrease duration for player status effects.
 
-                    isBattleStarted = false;
-                    onBattleEnd?.Invoke(0);
-                    BGM.Play();
-                    BattleMusic.Stop();
+                    endBattle(0);
                 }
             }
             
@@ -169,6 +166,12 @@ public class BattleManager : MonoBehaviour {
             turn = Turn.BattleOver;
         }
 
+    }
+    private void endBattle(int status) {
+        isBattleStarted = false;
+        onBattleEnd?.Invoke(status);
+        BGM.Play();
+        BattleMusic.Stop();
     }
 
     private MoveBase FindEnemyMove(Monsterinstance monster) {
@@ -232,7 +235,7 @@ public class BattleManager : MonoBehaviour {
     }
     public void OnEscapePressed() {
         if(UnityEngine.Random.Range(1, 3) == 1) {
-            onBattleEnd?.Invoke(1);
+            endBattle(1);
         }
         else {
             BattleUI.instance.LogMessage("Failed to escape!");
@@ -352,7 +355,7 @@ public class BattleManager : MonoBehaviour {
         if (turn != Turn.PlayerTurn) return;
 
         if (canusemove(activePlayer(), activePlayer().BaseData.moves[Move])) {
-            if(activePlayer().Effects.Exists(x => x is ConfuseEffect)&& UnityEngine.Random.Range(0,1) == 0) {
+            if(activePlayer().Effects.Exists(x => x is ConfuseEffect)&& UnityEngine.Random.Range(0,2) == 0) {
                 ExecuteMove(activePlayer(), activePlayer(), activePlayer().BaseData.moves[Move]);
                 turn = Turn.PlayerAnimation;
                 BattleUI.instance.UpdateAP(activePlayer(), activeEnemy());
@@ -413,7 +416,7 @@ public class BattleManager : MonoBehaviour {
             if (UnityEngine.Random.Range(0.0f, 1.0f) < chance) {
                 PlayerParty.instance.AddToTeam(activeEnemy());
                 BattleUI.instance.LogMessage($"Caught {activeEnemy().BaseData.name}");
-                onBattleEnd?.Invoke(0);
+                endBattle(0);
             }
             else {
                 BattleUI.instance.LogMessage("Failed to catch");

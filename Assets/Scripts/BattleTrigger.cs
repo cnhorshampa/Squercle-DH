@@ -49,6 +49,9 @@ public class BattleTrigger : MonoBehaviour {
 
         //}
         if (status == 0) {
+            if (iswin && WinUi != null) {
+                WinUi.SetActive(true);
+            }
             if (respawn) {
                 respawn.despawn();
             }
@@ -61,8 +64,6 @@ public class BattleTrigger : MonoBehaviour {
             //PlayerParty.instance.healAll();
             SceneManager.LoadScene("Scenes/GameOver");
         }
-        if (iswin && WinUi!= null) {
-            WinUi.SetActive(true);
-        }
+        
      }
 }
